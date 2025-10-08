@@ -4,28 +4,35 @@
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#000000">
+    android:background="#121212"
+    android:padding="8dp">
 
-    <!-- Top Toolbar -->
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/toolbar"
+    <!-- 🔍 Search Bar -->
+    <androidx.appcompat.widget.SearchView
+        android:id="@+id/searchView"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="#000000"
-        android:title="Wave"
-        android:titleTextColor="#00E5FF"
-        android:elevation="4dp" />
+        android:layout_height="48dp"
+        android:queryHint="Search by song or artist"
+        android:iconifiedByDefault="false"
+        android:background="#1E1E1E"
+        android:layout_marginBottom="8dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#B3B3B3"
+        android:clipToOutline="true" />
 
-    <!-- Song List -->
+    <!-- 🎵 Song List -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvSongs"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:padding="8dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
         android:clipToPadding="false" />
 
-    <!-- Bottom Now Playing Bar -->
+    <!-- 🎧 Bottom Now Playing Bar -->
     <LinearLayout
         android:id="@+id/nowPlayingBar"
         android:layout_width="match_parent"
@@ -33,14 +40,18 @@
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:padding="12dp"
-        android:background="#1E1E1E">
+        android:layout_marginTop="4dp"
+        android:background="#1E1E1E"
+        android:clipToOutline="true">
 
         <ImageView
             android:id="@+id/ivThumbnail"
             android:layout_width="52dp"
             android:layout_height="52dp"
             android:scaleType="centerCrop"
-            android:src="@drawable/wave" />
+            android:src="@android:drawable/ic_media_play"
+            android:background="#2C2C2C"
+            android:padding="4dp" />
 
         <TextView
             android:id="@+id/tvNowPlaying"
@@ -56,8 +67,8 @@
 
         <ImageButton
             android:id="@+id/btnPlayPause"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@android:drawable/ic_media_play"
             app:tint="#00E5FF" />

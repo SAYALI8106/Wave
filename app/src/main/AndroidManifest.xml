@@ -34,7 +34,11 @@
             android:name=".MainActivity"
             android:exported="true" />
 
+
         <activity android:name=".PlayerActivity" android:exported="false"/>
+        <activity android:name=".FavoriteActivity"
+            android:exported="true" />
+
 
     </application>
 

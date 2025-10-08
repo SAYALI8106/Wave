@@ -54,7 +54,7 @@
                 android:text="Artist Name"
                 android:textColor="#A0A0A0"
                 android:textSize="13sp"
-              
+
                 android:ellipsize="end" />
         </LinearLayout>
 

@@ -22,10 +22,10 @@ public class PlayerActivity extends AppCompatActivity {
     private MediaPlayer mediaPlayer;
     private Handler handler = new Handler();
 
-    // Playlist data from MainActivity
     private ArrayList<Uri> songUris;
     private ArrayList<String> songTitles;
     private ArrayList<String> songArtists;
+
     private int currentIndex = 0;
 
     @Override
@@ -33,7 +33,6 @@ public class PlayerActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_player);
 
-        // Bind views
         titleText = findViewById(R.id.songTitle);
         artistText = findViewById(R.id.songArtist);
         currentTimeText = findViewById(R.id.currentTime);
@@ -43,62 +42,47 @@ public class PlayerActivity extends AppCompatActivity {
         prevBtn = findViewById(R.id.prevBtn);
         seekBar = findViewById(R.id.seekBar);
 
-        // Get data from Intent
         songUris = getIntent().getParcelableArrayListExtra("songUris");
         songTitles = getIntent().getStringArrayListExtra("songTitles");
         songArtists = getIntent().getStringArrayListExtra("songArtists");
         currentIndex = getIntent().getIntExtra("index", -1);
+
+        if (songUris == null || currentIndex < 0 || currentIndex >= songUris.size()) return;
+
         playSong(currentIndex);
 
-        // Play/Pause button
         playPauseBtn.setOnClickListener(v -> {
             if (mediaPlayer != null) {
                 if (mediaPlayer.isPlaying()) {
                     mediaPlayer.pause();
-                    playPauseBtn.setImageResource(R.drawable.ic_play); // use play icon
+                    playPauseBtn.setImageResource(R.drawable.ic_play);
                 } else {
                     mediaPlayer.start();
-                    playPauseBtn.setImageResource(R.drawable.ic_pause); // use pause icon
+                    playPauseBtn.setImageResource(R.drawable.ic_pause);
                 }
             }
         });
 
-        // Next button
         nextBtn.setOnClickListener(v -> {
-            if (currentIndex < songUris.size() - 1) {
-                currentIndex++;
-            } else {
-                currentIndex = 0; // loop to first
-            }
+            currentIndex = (currentIndex + 1) % songUris.size();
             playSong(currentIndex);
         });
 
-        // Previous button
         prevBtn.setOnClickListener(v -> {
-            if (currentIndex > 0) {
-                currentIndex--;
-            } else {
-                currentIndex = songUris.size() - 1; // loop to last
-            }
+            currentIndex = (currentIndex - 1 + songUris.size()) % songUris.size();
             playSong(currentIndex);
         });
 
-        // SeekBar change
         seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                if (fromUser && mediaPlayer != null) {
-                    mediaPlayer.seekTo(progress);
-                }
+            @Override public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                if (fromUser && mediaPlayer != null) mediaPlayer.seekTo(progress);
             }
-
             @Override public void onStartTrackingTouch(SeekBar seekBar) {}
             @Override public void onStopTrackingTouch(SeekBar seekBar) {}
         });
     }
 
     private void playSong(int index) {
-        // Stop old song
         if (mediaPlayer != null) {
             mediaPlayer.stop();
             mediaPlayer.release();
@@ -121,18 +105,13 @@ public class PlayerActivity extends AppCompatActivity {
             e.printStackTrace();
         }
 
-        // Update SeekBar
         seekBar.setMax(mediaPlayer.getDuration());
         totalTimeText.setText(formatTime(mediaPlayer.getDuration()));
-
-        // Update progress every second
         handler.postDelayed(updateSeekBar, 1000);
-
-        // Play next automatically when finished
         mediaPlayer.setOnCompletionListener(mp -> nextBtn.performClick());
     }
 
-    private Runnable updateSeekBar = new Runnable() {
+    private final Runnable updateSeekBar = new Runnable() {
         @Override
         public void run() {
             if (mediaPlayer != null) {
